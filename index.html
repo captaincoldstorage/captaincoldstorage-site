@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Captain Cold Storage</title>
+<link rel="icon" href="img/captain.jpg">
+<meta name="description" content="Crypto survival lessons from the HODL Bar. Articles, the Followers Hall, and the arcade.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@300;500;700;900&family=Source+Serif+4:opsz,wght@8..60,400;8..60,700&family=Libre+Franklin:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE: late-night console boot, cold and dreamy, then a serious newsroom inside
+   IDEA: a 2001 game-console system menu that opens into the HODL Bar's rooms
+   PICTURE: a field of glowing glass towers in blue fog, drawn live on canvas
+   COLOUR and TYPE: abyss blue + ice cyan + one gold (the Captain's beer); Exo 2 for the console, Source Serif for articles
+   LAYOUT: full-screen scenes; each room is its own screen with a console header and footer hints */
+:root{color-scheme:dark;--abyss:#0d0604;--deep:#24120a;--glass:#ffb547;--ice:#ffe9c7;--gold:#f2c14e;--red:#ff5a5a;--ink:#fff1e0;--mute:#c9a88a;--paper:#f6f3ec;--pink:#000}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;background:var(--abyss);color:var(--ink);font:16px/1.55 "Exo 2",system-ui,sans-serif;overflow:hidden}
+button{font:inherit;color:inherit;cursor:pointer}
+a{color:inherit}
+#sky{position:fixed;inset:0;width:100%;height:100%;display:block}
+.scr{position:fixed;inset:0;display:none;flex-direction:column;z-index:2}
+.scr.on{display:flex;animation:in .5s ease both}
+@keyframes in{from{opacity:0;filter:blur(6px)}to{opacity:1;filter:none}}
+.scan{position:fixed;inset:0;pointer-events:none;z-index:50;background:repeating-linear-gradient(0deg,rgba(0,0,0,.14) 0 1px,transparent 1px 3px);mix-blend-mode:multiply}
+.vig{position:fixed;inset:0;pointer-events:none;z-index:49;background:radial-gradient(ellipse at 50% 45%,transparent 50%,rgba(0,0,10,.7))}
+#flash{position:fixed;inset:0;background:#fff0d6;opacity:0;pointer-events:none;z-index:60;transition:opacity .35s}
+
+/* boot */
+#boot{align-items:center;justify-content:center;text-align:center}
+.logo{opacity:0;transition:opacity 1.6s,letter-spacing 2.2s,filter 1.6s;letter-spacing:.6em;filter:blur(8px)}
+.logo.show{opacity:1;letter-spacing:.14em;filter:none}
+.logo h1{margin:0;font-weight:300;font-size:clamp(26px,6.4vw,64px);line-height:1.05;color:var(--ice);text-shadow:0 0 18px rgba(255,181,71,.8),0 0 60px rgba(255,120,40,.6)}
+.logo h1 b{font-weight:900;color:#fff}
+.logo p{margin:.8em 0 0;font-size:13px;letter-spacing:.5em;color:var(--glass);opacity:.8}
+#press{margin-top:44px;font-size:17px;letter-spacing:.4em;color:#fff;background:none;border:0;padding:14px 28px;animation:blink 1.4s infinite;text-shadow:0 0 12px var(--glass)}
+@keyframes blink{50%{opacity:.25}}
+.neon{display:inline-block;font:900 clamp(30px,6vw,64px)/1 "Exo 2",sans-serif;letter-spacing:.12em;color:#fff4fb;padding:10px 26px;border:3px solid #ff8fd0;border-radius:14px;text-shadow:0 0 6px #fff,0 0 16px #ff6ec7,0 0 36px #ff3fb0,0 0 70px #ff3fb0;box-shadow:0 0 14px #ff6ec7,0 0 40px rgba(255,63,176,.6),inset 0 0 14px rgba(255,110,199,.6);animation:buzz 6s infinite}
+.neon.sm{font-size:clamp(22px,4vw,40px);padding:6px 18px;border-width:2px;margin-bottom:14px}
+@keyframes buzz{0%,18%,20%,22%,60%,100%{opacity:1}19%,21%{opacity:.35}61%{opacity:.7}}
+.bar .t .hb{color:#ffd0ec;text-shadow:0 0 8px #ff6ec7;letter-spacing:.14em}
+#skip{position:fixed;right:18px;bottom:18px;z-index:5;background:rgba(40,20,8,.5);border:1px solid rgba(255,181,71,.4);color:var(--mute);border-radius:20px;padding:8px 16px;font-size:13px;display:none}
+
+/* console chrome */
+.bar{display:flex;align-items:center;gap:12px;padding:14px max(4vw,16px);font-size:14px;color:var(--mute);background:linear-gradient(180deg,rgba(16,8,3,.85),transparent)}
+.bar .t{color:var(--ice);font-weight:700;letter-spacing:.18em;text-transform:uppercase;margin-right:auto;display:flex;align-items:center;gap:10px}
+.bar .t i{width:10px;height:10px;border-radius:50%;background:var(--glass);box-shadow:0 0 10px var(--glass)}
+.ib{background:rgba(255,181,71,.08);border:1px solid rgba(255,181,71,.28);border-radius:999px;min-height:40px;padding:0 16px;color:var(--ice);font-size:14px}
+.ib:hover,.ib:focus-visible{background:rgba(255,181,71,.2);outline:none;border-color:var(--glass)}
+.hint{display:flex;gap:18px;justify-content:center;flex-wrap:wrap;padding:12px;font-size:13px;color:var(--mute);background:linear-gradient(0deg,rgba(16,8,3,.85),transparent)}
+.hint kbd{font:700 12px "Exo 2";border:1px solid var(--mute);border-radius:4px;padding:0 6px;margin-right:6px;color:var(--ice)}
+.body{flex:1;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch}
+
+/* menu */
+#menu .body{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(20px,4vh,44px);padding:10px 16px}
+.brand{text-align:center}
+.brand h2{margin:0;font-weight:300;letter-spacing:.2em;font-size:clamp(20px,3.4vw,34px);color:var(--ice);text-shadow:0 0 18px rgba(255,181,71,.6)}
+.brand h2 b{font-weight:900;color:#fff}
+.brand p{margin:6px 0 0;color:var(--mute);font-size:14px;letter-spacing:.12em}
+.ring{display:flex;gap:clamp(10px,3vw,40px);justify-content:center;flex-wrap:wrap;perspective:900px;max-width:1100px}
+.it{background:none;border:0;padding:8px 4px 0;width:clamp(96px,15vw,150px);display:flex;flex-direction:column;align-items:center;gap:14px;opacity:.55;transition:opacity .3s,transform .3s;outline:none}
+.it.sel{opacity:1;transform:translateY(-6px)}
+.it span{font-size:13px;letter-spacing:.16em;color:var(--ice);text-transform:uppercase;font-weight:700}
+.cube{width:72px;height:72px;position:relative;transform-style:preserve-3d;transform:rotateX(-18deg) rotateY(30deg);transition:transform .6s}
+.it.sel .cube{animation:spin 5s linear infinite}
+@keyframes spin{from{transform:rotateX(-18deg) rotateY(0)}to{transform:rotateX(-18deg) rotateY(360deg)}}
+.cube div{position:absolute;inset:0;border:1px solid rgba(255,224,170,.75);background:linear-gradient(135deg,rgba(255,181,71,.35),rgba(120,60,20,.25));box-shadow:inset 0 0 18px rgba(255,181,71,.45);display:grid;place-items:center}
+.it.sel .cube div{box-shadow:inset 0 0 22px rgba(255,181,71,.8),0 0 26px rgba(255,181,71,.55)}
+.cube svg{width:38px;height:38px;stroke:#fff;fill:none;stroke-width:2.2;filter:drop-shadow(0 0 6px var(--glass))}
+.cube .f1{transform:translateZ(36px)}.cube .f2{transform:rotateY(180deg) translateZ(36px)}.cube .f3{transform:rotateY(90deg) translateZ(36px)}.cube .f4{transform:rotateY(-90deg) translateZ(36px)}.cube .f5{transform:rotateX(90deg) translateZ(36px)}.cube .f6{transform:rotateX(-90deg) translateZ(36px)}
+.desc{text-align:center;min-height:96px;max-width:560px}
+.desc h3{margin:0;font-size:clamp(22px,3vw,30px);color:#fff;font-weight:700;letter-spacing:.06em}
+.desc p{margin:6px 0 14px;color:var(--mute)}
+.go{background:linear-gradient(180deg,#ffd59a,#e08a2c);color:#2a1205;border:0;border-radius:999px;font-weight:900;letter-spacing:.2em;padding:12px 34px;min-height:44px;box-shadow:0 0 24px rgba(255,181,71,.6)}
+.go:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.foot{font-size:13px;color:var(--mute);text-align:center;letter-spacing:.06em}
+
+/* rooms common */
+.wrap{max-width:1180px;margin:0 auto;padding:8px max(4vw,16px) 60px}
+.rt{margin:8px 0 6px;font-size:clamp(28px,4.4vw,48px);line-height:1.05;font-weight:900;color:#fff;text-wrap:balance}
+.rs{margin:0 0 26px;color:var(--mute);max-width:640px}
+.load{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:70;width:min(320px,70vw);display:none;text-align:center;color:var(--ice);font-size:13px;letter-spacing:.3em}
+.load i{display:block;height:6px;margin-top:10px;border:1px solid var(--glass);border-radius:4px;overflow:hidden}
+.load i b{display:block;height:100%;width:0;background:var(--glass);box-shadow:0 0 12px var(--glass)}
+
+/* files */
+.feat{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:0;border:1px solid rgba(255,181,71,.25);border-radius:14px;overflow:hidden;background:rgba(34,17,9,.7);cursor:pointer;margin-bottom:26px}
+.feat .ph{background-size:cover;background-position:center 30%;min-height:300px}
+.feat .tx{padding:clamp(18px,3vw,36px)}
+.kick{font-size:13px;color:var(--gold);font-weight:700;letter-spacing:.08em}
+.feat h3{margin:8px 0;font:900 clamp(24px,3vw,36px)/1.08 "Libre Franklin",sans-serif;color:#fff;text-wrap:balance}
+.feat p{color:#c4d5ea;margin:0 0 16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:16px}
+.card{background:rgba(34,17,9,.72);border:1px solid rgba(255,181,71,.18);border-radius:12px;overflow:hidden;text-align:left;padding:0;display:flex;flex-direction:column;transition:transform .2s,border-color .2s}
+.card:hover,.card:focus-visible{transform:translateY(-4px);border-color:var(--glass);outline:none;box-shadow:0 0 22px rgba(255,181,71,.25)}
+.card .ph{aspect-ratio:4/3;background-size:cover;background-position:center 28%;position:relative}
+.card .no{position:absolute;left:10px;top:10px;background:rgba(2,6,16,.8);border:1px solid var(--glass);color:var(--ice);font-weight:900;font-size:13px;border-radius:6px;padding:2px 8px}
+.card .tx{padding:12px 14px 16px}
+.card h4{margin:4px 0 4px;font:800 18px/1.2 "Libre Franklin",sans-serif;color:#fff}
+.card small{color:var(--mute);font-size:13px}
+.soonph{background:radial-gradient(circle at 50% 40%,#6a3a14,#1a0c05);display:grid;place-items:center;color:var(--gold);font-weight:900;letter-spacing:.2em;font-size:14px}
+
+/* article */
+.paper{max-width:780px;margin:0 auto 40px;background:var(--paper);color:#1d1d1f;border-radius:6px;box-shadow:0 30px 80px rgba(0,0,0,.6);overflow:hidden}
+.mast{display:flex;justify-content:space-between;align-items:center;padding:12px 26px;border-bottom:3px double #1d1d1f;font:900 15px "Libre Franklin";letter-spacing:.04em}
+.mast span{font:500 13px "Libre Franklin";color:#555}
+.art{padding:clamp(20px,4vw,48px) clamp(18px,5vw,56px) 40px;font:18px/1.7 "Source Serif 4",Georgia,serif}
+.art .kick{color:#b3261e}
+.art h1{font:900 clamp(30px,4.6vw,46px)/1.06 "Libre Franklin",sans-serif;margin:10px 0 14px;text-wrap:balance;letter-spacing:-.01em}
+.art .dk{font-size:20px;line-height:1.5;color:#3a3a3c;margin:0 0 18px}
+.by{font:500 14px "Libre Franklin";color:#555;border-top:1px solid #ccc;border-bottom:1px solid #ccc;padding:10px 0;margin-bottom:24px;display:flex;gap:14px;flex-wrap:wrap}
+.by b{color:#1d1d1f}
+.hero{display:grid;grid-template-columns:minmax(0,200px) minmax(0,1fr);gap:22px;align-items:center;margin:0 0 26px;background:#24140a;color:#f6e8d6;border-radius:6px;padding:16px}
+.hero img{width:100%;border-radius:4px;display:block}
+.hero p{margin:0;font:500 15px/1.5 "Libre Franklin"}
+.hero .w{display:inline-block;margin-top:12px;background:#f2c14e;color:#1a1200;text-decoration:none;font:900 14px "Libre Franklin";padding:10px 16px;border-radius:999px}
+.art p{margin:0 0 1.1em}
+.art .lead{font-size:1.12em;color:#111}
+.art h3{font:800 23px/1.25 "Libre Franklin";margin:1.6em 0 .5em}
+.art ul,.art ol{padding-left:1.3em;margin:0 0 1.2em}.art li{margin:.4em 0}
+.pull{margin:1.4em 0;padding:6px 0 6px 20px;border-left:4px solid #b3261e;font:700 italic 24px/1.35 "Source Serif 4",serif;color:#1d1d1f}
+.box{background:#24140a;color:#fff1e0;border-radius:6px;padding:18px 20px;font:500 16px/1.6 "Libre Franklin";margin:1.6em 0}
+.box b{color:#f2c14e;letter-spacing:.06em}
+.cta{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;border-top:3px double #1d1d1f;padding-top:18px;margin-top:26px}
+.cta a,.cta span{font:900 15px "Libre Franklin";background:#1d1d1f;color:#fff;text-decoration:none;padding:12px 20px;border-radius:999px}
+.cta span{background:#ddd;color:#555}
+.disc{font:500 13px "Libre Franklin";color:#666;margin-top:18px}
+.pn{display:flex;justify-content:space-between;gap:12px;max-width:780px;margin:0 auto}
+.pn button{flex:1;text-align:left}
+.pn button:last-child{text-align:right}
+
+/* hall */
+.meter{background:rgba(34,17,9,.75);border:1px solid rgba(242,193,78,.4);border-radius:12px;padding:16px 18px;margin-bottom:20px;display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center}
+.meter .big{font:900 clamp(34px,6vw,54px)/1 "Exo 2";color:var(--gold);text-shadow:0 0 18px rgba(242,193,78,.5)}
+.meter .big small{font-size:.4em;color:var(--mute)}
+.meter .tr{flex:1 1 240px}
+.meter .tr i{display:block;height:12px;border-radius:6px;background:rgba(255,255,255,.08);overflow:hidden;margin:6px 0}
+.meter .tr i b{display:block;height:100%;background:linear-gradient(90deg,#c9932a,var(--gold));box-shadow:0 0 14px var(--gold)}
+.wall{display:grid;grid-template-columns:repeat(20,minmax(0,1fr));gap:4px;background:linear-gradient(180deg,#2a1a12,#1a0f0a);padding:12px;border-radius:10px;border:2px solid #5b3a22;box-shadow:inset 0 0 40px rgba(0,0,0,.7)}
+.pl{aspect-ratio:2/1;border-radius:2px;border:0;padding:0;background:#3a2618;box-shadow:inset 0 0 0 1px rgba(255,255,255,.05)}
+.pl.on{background:linear-gradient(180deg,#f7d77c,#b8862c);box-shadow:0 0 6px rgba(242,193,78,.6)}
+.pl.on.hit{outline:2px solid #fff;outline-offset:1px}
+.np{min-height:56px;margin:14px 0 6px;font-size:18px;color:var(--ice)}
+.np b{color:var(--gold)}
+.find{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}
+.find input{flex:1 1 220px;min-height:44px;font:16px "Exo 2";background:rgba(34,17,9,.8);border:1px solid rgba(255,181,71,.35);border-radius:10px;color:#fff;padding:0 14px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.chips span{background:rgba(242,193,78,.1);border:1px solid rgba(242,193,78,.35);color:#f7e2a8;border-radius:999px;padding:4px 12px;font-size:14px}
+.chips span em{font-style:normal;color:var(--mute);margin-right:6px}
+
+/* arcade */
+.arc{display:grid;grid-template-columns:minmax(0,480px) minmax(0,1fr);gap:28px;align-items:start}
+.cab{background:linear-gradient(180deg,#4a2c16,#1c0f07);border:2px solid #8a5a2b;border-radius:18px;padding:14px;box-shadow:0 0 40px rgba(255,140,40,.35)}
+.cab .scrn{position:relative;aspect-ratio:3/4;border-radius:10px;overflow:hidden;background:#000;border:3px solid #0d0603}
+.cab canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
+.cab .ctl{display:flex;justify-content:space-between;gap:10px;margin-top:12px}
+.cab .ctl button{flex:1;min-height:52px;border-radius:12px;border:1px solid #8a5a2b;background:#2e190c;color:#fff;font-weight:900;letter-spacing:.1em}
+.legend{display:grid;gap:10px}
+.legend div{display:flex;gap:12px;align-items:center;background:rgba(34,17,9,.7);border:1px solid rgba(255,181,71,.18);border-radius:10px;padding:10px 12px;font-size:15px}
+.legend i{flex:none;font-style:normal;font-weight:900;font-size:12px;border-radius:6px;padding:4px 8px;min-width:92px;text-align:center}
+.g{background:#f2c14e;color:#1a1200}.b{background:#ffb547;color:#2a1205}.r{background:#ff5a5a;color:#fff}
+
+/* socials & crew */
+.soc{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.sc{border-radius:14px;padding:22px;background:rgba(34,17,9,.75);border:1px solid rgba(255,181,71,.2);display:flex;flex-direction:column;gap:8px}
+.sc.ig{background:linear-gradient(140deg,#5b2a86,#c13584 55%,#f2a14e);border:0}
+.sc h4{margin:0;font-size:22px;color:#fff}
+.sc p{margin:0;color:#dfe8f5}
+.sc a,.sc .off{margin-top:auto;align-self:flex-start;text-decoration:none;background:#fff;color:#111;font-weight:900;border-radius:999px;padding:10px 18px}
+.sc .off{background:rgba(255,255,255,.1);color:var(--mute);font-weight:500}
+.crew{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px}
+.ch{border-radius:14px;overflow:hidden;background:rgba(34,17,9,.8);border:1px solid rgba(255,181,71,.22)}
+.ch .ph{aspect-ratio:1/1;background-size:cover;background-position:center 22%}
+.ch .ph.iv{background:radial-gradient(circle at 50% 35%,#c2407a,#1a0812);display:grid;place-items:center;font:900 90px "Exo 2";color:rgba(255,255,255,.85)}
+.ch .tx{padding:14px 16px 18px}
+.ch h4{margin:0;font-size:22px;color:#fff}
+.ch .role{color:var(--gold);font-size:14px;font-weight:700}
+.ch p{color:#c4d5ea;margin:8px 0 12px;font-size:15px}
+.st{display:grid;grid-template-columns:84px minmax(0,1fr) 30px;gap:8px;align-items:center;font-size:13px;color:var(--mute);margin:4px 0}
+.st i{height:8px;border-radius:4px;background:rgba(255,255,255,.08);overflow:hidden}
+.st i b{display:block;height:100%;background:var(--glass)}
+.st em{font-style:normal;color:#fff;text-align:right}
+
+@media(max-width:760px){
+ .feat{grid-template-columns:1fr}.feat .ph{min-height:220px}
+ .hero{grid-template-columns:110px minmax(0,1fr);gap:14px;padding:12px}
+ .arc{grid-template-columns:1fr}
+ .wall{grid-template-columns:repeat(10,minmax(0,1fr))}
+ .hint{display:none}
+ .bar .rn{display:none}
+ .ib{white-space:nowrap}
+ #clock{display:none}
+ .art{font-size:17px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.ib.fol{background:var(--gold);color:#1a0f08;border-color:var(--gold);font-weight:700;text-decoration:none;display:inline-grid;place-items:center}
+</style>
+</head>
+<body>
+<canvas id="sky"></canvas>
+<div class="vig"></div><div class="scan"></div><div id="flash"></div>
+<div class="load" id="load">LOADING<i><b id="lb"></b></i></div>
+
+<!-- BOOT -->
+<section class="scr on" id="boot">
+ <div class="logo" id="logo"><div class="neon" style="margin-bottom:26px">HODL BAR</div><h1>CAPTAIN <b>COLD</b> STORAGE</h1><p>LIVE FROM THE HODL BAR</p></div>
+ <button id="press">PRESS START</button>
+</section>
+<button id="skip">Skip intro</button>
+
+<!-- MENU -->
+<section class="scr" id="menu">
+ <div class="bar"><div class="t"><i></i><span class="hb">HODL BAR</span><span class="rn"> · System menu</span></div><span id="clock"></span><button class="ib" id="snd">Sound on</button><a class="ib fol" href="https://www.instagram.com/captaincoldstorage2026/" target="_blank" rel="noopener">Follow</a></div>
+ <div class="body">
+  <div class="brand"><div class="neon sm">HODL BAR</div><h2>CAPTAIN <b>COLD</b> STORAGE</h2><p>Crypto survival lessons, served at the HODL Bar</p></div>
+  <div class="ring" id="ring"></div>
+  <div class="desc"><h3 id="dt"></h3><p id="dp"></p><button class="go" id="enter">ENTER</button></div>
+  <div class="foot">captaincoldstorage.xyz · Not financial advice</div>
+ </div>
+ <div class="hint"><span><kbd>◀ ▶</kbd>Select</span><span><kbd>ENTER</kbd>Open</span><span><kbd>ESC</kbd>Back</span></div>
+</section>
+
+<!-- FILES -->
+<section class="scr" id="files">
+ <div class="bar"><div class="t"><i></i><span class="hb">HODL BAR</span><span class="rn"> · The Files</span></div><button class="ib" data-back>Back to menu</button></div>
+ <div class="body"><div class="wrap">
+  <h2 class="rt">The Cold Storage Times</h2>
+  <p class="rs">Every file, written up as a full story: what happened, how it works, and how to protect yourself. Each one links to the reel.</p>
+  <div id="feat"></div>
+  <div class="grid" id="fgrid"></div>
+ </div></div>
+</section>
+
+<!-- ARTICLE -->
+<section class="scr" id="article">
+ <div class="bar"><div class="t"><i></i><span class="hb">HODL BAR</span><span class="rn"> · Reading</span></div><button class="ib" id="toFiles">All files</button><button class="ib" data-back>Menu</button></div>
+ <div class="body" id="abody"></div>
+</section>
+
+<!-- HALL -->
+<section class="scr" id="hall">
+ <div class="bar"><div class="t"><i></i><span class="hb">HODL BAR</span><span class="rn"> · Followers Hall</span></div><button class="ib" data-back>Back to menu</button></div>
+ <div class="body"><div class="wrap">
+  <h2 class="rt">200 seats. Every follower gets engraved.</h2>
+  <p class="rs">Follow the Captain on Instagram and your name goes on the Wall of Names inside the HODL Bar. Once all 200 seats are filled, the HODL Bar won't look the same.</p>
+  <div class="meter"><div class="big" id="hc"></div><div class="tr"><div id="hp"></div><i><b id="hb"></b></i><small id="hl"></small></div></div>
+  <div class="find" style="justify-content:center"><a class="go" style="text-decoration:none;display:inline-grid;place-items:center" href="https://www.instagram.com/captaincoldstorage2026/" target="_blank" rel="noopener">FOLLOW TO GRAB YOUR SEAT</a></div>
+ </div></div>
+</section>
+
+<!-- ARCADE -->
+<section class="scr" id="arcade">
+ <div class="bar"><div class="t"><i></i><span class="hb">HODL BAR</span><span class="rn"> · Arcade</span></div><button class="ib" data-back>Back to menu</button></div>
+ <div class="body"><div class="wrap">
+  <h2 class="rt">Cold Storage Run</h2>
+  <p class="rs">Slide the vault. Catch real coins, dodge the scams the Captain has warned you about. Prototype of the HODL Bar game.</p>
+  <div class="arc">
+   <div class="cab"><div class="scrn"><canvas id="gc" width="480" height="640"></canvas></div>
+    <div class="ctl"><button id="gl" aria-label="Move left">◀</button><button id="gs">START</button><button id="gr" aria-label="Move right">▶</button></div></div>
+   <div class="legend">
+    <div><i class="g">BTC · ETH · SOL</i>Catch them. BTC 50, ETH 30, SOL 20 points.</div>
+    <div><i class="b">DCA</i>Slows the whole market for a few seconds. Patience is a power-up.</div>
+    <div><i class="r">RUG</i>Liquidity pulled. See File 02.</div>
+    <div><i class="r">HONEYPOT</i>You can buy, never sell. See File 03.</div>
+    <div><i class="r">FREE AIRDROP</i>A wallet drainer in disguise. See File 04.</div>
+    <div><i class="r">VIP SIGNALS</i>You are the exit liquidity. See File 05.</div>
+    <div><i class="r">2X GIVEAWAY</i>Send first, get nothing. See File 06.</div>
+    <div><i class="r">100X LEVERAGE</i>Liquidated on the first dip. See File 07.</div>
+    <div style="color:var(--mute)">Keyboard: ◀ ▶ or A / D. Phone: drag on the screen or use the buttons. Best score: <b id="best" style="color:var(--gold);margin-left:4px">0</b></div>
+   </div>
+  </div>
+ </div></div>
+</section>
+
+<!-- SOCIALS -->
+<section class="scr" id="socials">
+ <div class="bar"><div class="t"><i></i><span class="hb">HODL BAR</span><span class="rn"> · Socials</span></div><button class="ib" data-back>Back to menu</button></div>
+ <div class="body"><div class="wrap">
+  <h2 class="rt">Find the Captain</h2>
+  <p class="rs">New files drop on Instagram. Follow to get engraved in the Followers Hall, and share a file with a friend who needs it.</p>
+  <div class="soc">
+   <div class="sc ig"><h4>Instagram</h4><p>@captaincoldstorage2026. Every file, every Followers Hall update.</p><a href="https://www.instagram.com/captaincoldstorage2026/">Follow</a></div>
+   <div class="sc"><h4>All reels</h4><p>Binge every file, from File 01 to the latest one.</p><a href="https://www.instagram.com/captaincoldstorage2026/reels/">Watch reels</a></div>
+   <div class="sc"><h4>Share this site</h4><p>captaincoldstorage.xyz</p><button class="off" id="copy" style="border:0;cursor:pointer">Copy link</button></div>
+   <div class="sc"><h4>TikTok · YouTube · X</h4><p>The Captain is warming up new channels.</p><span class="off">Coming soon</span></div>
+  </div>
+ </div></div>
+</section>
+
+<!-- CREW -->
+<section class="scr" id="crew">
+ <div class="bar"><div class="t"><i></i><span class="hb">HODL BAR</span><span class="rn"> · The Crew</span></div><button class="ib" data-back>Back to menu</button></div>
+ <div class="body"><div class="wrap">
+  <h2 class="rt">Meet the HODL Bar</h2>
+  <p class="rs">One calm captain, one panicking regular, one host who never forgets a name.</p>
+  <div class="crew" id="crewg"></div>
+ </div></div>
+</section>
+
+<script src="articles.js"></script>
+<script>
+{
+const IG="https://www.instagram.com/captaincoldstorage2026/";
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const $=id=>document.getElementById(id);
+
+/* ---------- sky: glass towers in fog ---------- */
+const cv=$("sky"),cx=cv.getContext("2d");let W,H,DPR;
+function size(){DPR=Math.min(2,devicePixelRatio||1);W=cv.width=innerWidth*DPR;H=cv.height=innerHeight*DPR}
+size();addEventListener("resize",size);
+const COLS=["255,170,70","255,170,70","120,225,150","255,236,205","255,110,190"];
+const WORDS=["HODL","DCA","BTC","WAGMI","SATS","BULLISH","MOON","GM","CALM","STACK","LONG","HODL","DCA","BTC"];
+const T=[];for(let i=0;i<140;i++)T.push({wd:Math.random()<.45?WORDS[i%WORDS.length]:null,x:(Math.random()*2-1)*22,z:Math.random()*60+2,h:Math.random()*Math.random()*9+1,w:Math.random()*.8+.35,p:Math.random()*6,c:COLS[Math.random()<.06?4:Math.floor(Math.random()*4)]});
+const D=[];for(let i=0;i<90;i++)D.push({x:(Math.random()*2-1)*20,y:Math.random()*8,z:Math.random()*50+2,s:Math.random()});
+let camZ=0,glow=0,dim=1,orb=0,tm=0,flick=1,last=performance.now();
+function frame(now){const dt=Math.min(.05,(now-last)/1000);last=now;tm+=dt;camZ+=dt*1.6;
+ const g=cx.createLinearGradient(0,0,0,H);g.addColorStop(0,"#0a0402");g.addColorStop(.55,"#2a1208");g.addColorStop(1,"#0d0503");cx.fillStyle=g;cx.fillRect(0,0,W,H);
+ const f=Math.min(W,H)*.9,hz=H*.56,cam=1.6,mid=W/2+Math.sin(tm*.15)*W*.03,GL=glow*flick;
+ T.sort((a,b)=>((b.z-camZ)%60+60)%60-((a.z-camZ)%60+60)%60);
+ for(const t of T){const z=((t.z-camZ)%60+60)%60+1.5;const fog=Math.max(0,1-z/60);
+  const sx=mid+t.x/z*f,w=t.w/z*f,yb=hz+cam/z*f,yt=hz+(cam-t.h)/z*f;if(sx<-w||sx>W+w)continue;
+  const pulse=.55+.45*Math.sin(tm*1.3+t.p);const a=fog*(.25+.5*GL)*dim;
+  const gg=cx.createLinearGradient(0,yt,0,yb);gg.addColorStop(0,`rgba(${t.c},${a*.9})`);gg.addColorStop(.25,`rgba(${t.c},${a*.42})`);gg.addColorStop(1,`rgba(120,50,20,${a*.08})`);
+  cx.fillStyle=gg;cx.fillRect(sx-w/2,yt,w,yb-yt);
+  cx.fillStyle=`rgba(255,240,220,${a*pulse})`;cx.fillRect(sx-w/2,yt,w,Math.max(1,2*DPR*fog));
+  cx.fillStyle=`rgba(${t.c},${a*.16})`;cx.fillRect(sx-w/2,yb,w,(yb-yt)*.25);
+  if(t.wd&&w>18*DPR&&yb-yt>w*1.6){const fs=Math.min(w*.42,34*DPR),L=t.wd.replace(/ /g,""),n=Math.min(L.length,Math.floor((yb-yt)*.9/(fs*1.05)));if(n>=L.length){
+   cx.save();cx.font=`900 ${fs}px "Exo 2",sans-serif`;cx.textAlign="center";cx.textBaseline="middle";cx.shadowColor=`rgba(${t.c},${Math.min(1,a*2)})`;cx.shadowBlur=fs*.6;cx.fillStyle=`rgba(255,246,232,${Math.min(.6,a*1.2)})`;
+   const word=t.wd.split(" ");let txt=word.length>1&&n<L.length?word[0]:t.wd;txt=txt.slice(0,n);const tot=txt.length*fs*1.05;let y0=yt+Math.max(fs,((yb-yt)*.55-tot/2));
+   for(const ch of txt){if(ch===" "){y0+=fs*.5;continue}cx.fillText(ch,sx,y0);y0+=fs*1.05}cx.restore()}}}
+ for(const d of D){const z=((d.z-camZ*1.4)%50+50)%50+1;const sx=mid+d.x/z*f,sy=hz+(cam-d.y)/z*f;const a=(1-z/50)*.8*dim;
+  cx.fillStyle=`rgba(255,205,140,${a})`;cx.beginPath();cx.arc(sx,sy,(1+d.s*2)*DPR*(4/z+.3),0,7);cx.fill();}
+ const fg=cx.createLinearGradient(0,hz-H*.12,0,hz+H*.25);fg.addColorStop(0,"rgba(255,110,190,0)");fg.addColorStop(.45,`rgba(255,110,170,${.10*dim*GL})`);fg.addColorStop(.6,`rgba(255,150,60,${.16*dim})`);fg.addColorStop(1,"rgba(40,15,5,0)");cx.fillStyle=fg;cx.fillRect(0,hz-H*.12,W,H*.37);
+ if(orb>0){const r=Math.min(W,H)*.05*orb;const og=cx.createRadialGradient(W/2,H*.42,0,W/2,H*.42,r*6);og.addColorStop(0,`rgba(255,245,220,${.95*orb})`);og.addColorStop(.15,`rgba(255,190,90,${.6*orb})`);og.addColorStop(1,"rgba(255,120,40,0)");cx.fillStyle=og;cx.fillRect(0,0,W,H);}
+ requestAnimationFrame(frame)}
+requestAnimationFrame(frame);
+
+/* ---------- sound ---------- */
+let AC=null,mute=false;try{mute=localStorage.getItem("ccs_mute")==="1"}catch(e){}
+function ac(){if(!AC){try{AC=new (window.AudioContext||window.webkitAudioContext)()}catch(e){}}if(AC&&AC.state==="suspended")AC.resume();return AC}
+function tone(fr,dur,type="sine",vol=.08,when=0,glide){const a=ac();if(!a||mute)return;const t=a.currentTime+when;const o=a.createOscillator(),g=a.createGain(),lp=a.createBiquadFilter();lp.type="lowpass";lp.frequency.value=2400;
+ o.type=type;o.frequency.setValueAtTime(fr,t);if(glide)o.frequency.exponentialRampToValueAtTime(glide,t+dur);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+Math.min(.6,dur*.3));g.gain.exponentialRampToValueAtTime(.0001,t+dur);o.connect(lp);lp.connect(g);g.connect(a.destination);o.start(t);o.stop(t+dur+.05)}
+const blip=()=>tone(1320,.12,"triangle",.05),ok=()=>{tone(880,.18,"triangle",.06);tone(1320,.25,"triangle",.05,.06)};
+function introSound(){[73.4,110,146.8].forEach((f,i)=>{tone(f,6,"sawtooth",.035,i*.15);tone(f*1.005,6,"sine",.05,i*.15)});
+ [587,880,1174,1760].forEach((f,i)=>tone(f,2.8,"sine",.045,2.2+i*.18));tone(2349,3,"sine",.03,3.1)}
+
+/* ---------- navigation ---------- */
+const ROOMS=["files","hall","arcade","socials","crew"];
+function show(id){document.querySelectorAll(".scr").forEach(s=>s.classList.toggle("on",s.id===id));dim=id==="boot"||id==="menu"?1:.45;$("skip").style.display="none"}
+function loadThen(fn){const L=$("load"),b=$("lb");L.style.display="block";b.style.transition="none";b.style.width="0";requestAnimationFrame(()=>{b.style.transition="width .45s";b.style.width="100%"});setTimeout(()=>{L.style.display="none";fn()},500)}
+function route(){const h=location.hash.slice(1);if(!h){return}
+ if(h==="menu")return show("menu");
+ if(ROOMS.includes(h)){if(h==="hall")buildHall();show(h);return}
+ const m=h.match(/^file-(\d\d)$/);if(m){openArticle(m[1]);return}
+ show("menu")}
+function go(h){blip();loadThen(()=>{if(location.hash==="#"+h)route();else location.hash=h})}
+addEventListener("hashchange",route);
+document.querySelectorAll("[data-back]").forEach(b=>b.onclick=()=>go("menu"));
+$("toFiles").onclick=()=>go("files");
+addEventListener("keydown",e=>{if(e.key==="Escape"){const on=document.querySelector(".scr.on");if(on&&on.id==="article")go("files");else if(on&&on.id!=="menu"&&on.id!=="boot")go("menu")}});
+
+/* ---------- boot ---------- */
+let booted=false;
+function startIntro(){if(booted)return;booted=true;ac();introSound();$("press").style.display="none";$("skip").style.display="block";
+ let t0=performance.now();(function ramp(){const t=(performance.now()-t0)/1000;glow=Math.min(1,.18+t/1.6);flick=t<1.8?(Math.random()<.35?.25:1):1;orb=t>1.6&&t<4.2?Math.sin((t-1.6)/2.6*Math.PI):0;if(t<4.3&&booted!=="done")requestAnimationFrame(ramp);else orb=0})();
+ setTimeout(()=>$("logo").classList.add("show"),1900);
+ setTimeout(finishIntro,5600)}
+function finishIntro(){if(booted==="done")return;booted="done";orb=0;glow=1;flick=1;const fl=$("flash");fl.style.opacity=".9";setTimeout(()=>{fl.style.opacity="0";location.hash="menu";show("menu")},350)}
+$("press").onclick=startIntro;$("skip").onclick=()=>{booted=booted||true;finishIntro()};
+$("boot").addEventListener("click",e=>{if(e.target.id!=="press")startIntro()});
+addEventListener("keydown",e=>{if((e.key==="Enter"||e.key===" ")&&document.querySelector(".scr.on")?.id==="boot")startIntro()});
+
+/* ---------- menu ---------- */
+const ICON={files:'<path d="M14 6h20l8 8v28H14z"/><path d="M20 6v10h12V6M20 26h16M20 32h16M20 38h10"/>',
+ hall:'<path d="M8 40h40M10 18l18-10 18 10M12 18v18M20 18v18M28 18v18M36 18v18M44 18v18M10 36h36"/>',
+ arcade:'<rect x="8" y="16" width="40" height="22" rx="11"/><path d="M18 23v8M14 27h8"/><circle cx="36" cy="24" r="2"/><circle cx="40" cy="30" r="2"/>',
+ socials:'<circle cx="28" cy="28" r="4"/><path d="M19 19a13 13 0 0 0 0 18M37 19a13 13 0 0 1 0 18M13 13a21 21 0 0 0 0 30M43 13a21 21 0 0 1 0 30"/>',
+ crew:'<circle cx="18" cy="20" r="5"/><circle cx="38" cy="20" r="5"/><circle cx="28" cy="16" r="6"/><path d="M8 42c1-8 5-12 10-12M48 42c-1-8-5-12-10-12M16 44c1-10 6-15 12-15s11 5 12 15"/>'};
+const MENU=[["files","The Files","Every file, written up as a full news story. Read the deep version of every reel."],
+ ["hall","Followers Hall","200 seats. See how many are taken, and grab yours."],
+ ["arcade","Arcade","Cold Storage Run: catch coins, dodge scams. Playable prototype."],
+ ["socials","Socials","Where to watch, follow, and share the Captain."],
+ ["crew","The Crew","The Captain, Paper Hands Pete, and Ivy, the Hall host."]];
+let sel=0;
+$("ring").innerHTML=MENU.map(([k,t],i)=>`<button class="it" data-i="${i}" aria-label="${t}"><div class="cube">${[1,2,3,4,5,6].map(n=>`<div class="f${n}"><svg viewBox="0 0 56 56">${ICON[k]}</svg></div>`).join("")}</div><span>${t}</span></button>`).join("");
+function pick(i,sound=true){sel=(i+MENU.length)%MENU.length;document.querySelectorAll(".it").forEach((b,j)=>b.classList.toggle("sel",j===sel));$("dt").textContent=MENU[sel][1];$("dp").textContent=MENU[sel][2];if(sound)blip()}
+pick(0,false);
+document.querySelectorAll(".it").forEach(b=>b.onclick=()=>{const i=+b.dataset.i;if(i===sel){ok();go(MENU[i][0])}else pick(i)});
+$("enter").onclick=()=>{ok();go(MENU[sel][0])};
+addEventListener("keydown",e=>{if(document.querySelector(".scr.on")?.id!=="menu")return;if(e.key==="ArrowRight")pick(sel+1);if(e.key==="ArrowLeft")pick(sel-1);if(e.key==="Enter"){ok();go(MENU[sel][0])}});
+function setSnd(){$("snd").textContent=mute?"Sound off":"Sound on"}setSnd();
+$("snd").onclick=()=>{mute=!mute;try{localStorage.setItem("ccs_mute",mute?"1":"0")}catch(e){}setSnd();blip()};
+function clock(){const d=new Date();$("clock").textContent=d.toLocaleDateString(undefined,{weekday:"short",day:"numeric",month:"short"})+"  "+d.toLocaleTimeString([], {hour:"2-digit",minute:"2-digit"})}clock();setInterval(clock,15000);
+
+/* ---------- files ---------- */
+const img=f=>f.img?`img/${f.img}.jpg`:"";
+const latest=[...FILES].reverse().find(f=>!f.soon);
+$("feat").innerHTML=`<div class="feat" tabindex="0" data-n="${latest.n}"><div class="ph" style="background-image:url(${img(latest)})"></div><div class="tx"><div class="kick">LATEST · FILE ${latest.n} · ${esc(latest.tag)}</div><h3>${esc(latest.headline)}</h3><p>${esc(latest.dek)}</p><span class="go" style="display:inline-block">READ THE FILE</span></div></div>`;
+$("fgrid").innerHTML=[...FILES].reverse().map(f=>`<button class="card" data-n="${f.n}"><div class="ph ${f.soon?"soonph":""}" ${f.soon?"":`style="background-image:url(${img(f)})"`}>${f.soon?"NEXT FILE":""}<span class="no">FILE ${f.n}</span></div><div class="tx"><small>${esc(f.tag)} · ${esc(f.date)}</small><h4>${esc(f.title)}</h4><small>${f.read} min read</small></div></button>`).join("");
+document.querySelectorAll("#files [data-n]").forEach(c=>{c.onclick=()=>go("file-"+c.dataset.n);c.onkeydown=e=>{if(e.key==="Enter")go("file-"+c.dataset.n)}});
+function openArticle(n){const i=FILES.findIndex(f=>f.n===n);if(i<0)return show("files");const f=FILES[i];
+ const prev=FILES[i-1],next=FILES[i+1];
+ const watch=f.ig?`<a class="w" href="${f.ig}" target="_blank" rel="noopener">Watch File ${f.n} on Instagram</a>`:f.soon?`<span class="w" style="background:#ccc;color:#444">Reel drops soon</span>`:`<a class="w" href="${IG}reels/">Watch on Instagram</a>`;
+ $("abody").innerHTML=`<div class="wrap"><article class="paper"><div class="mast">THE COLD STORAGE TIMES<span>File ${f.n}</span></div><div class="art">
+  <div class="kick">${esc(f.tag)}</div><h1>${esc(f.headline)}</h1><p class="dk">${esc(f.dek)}</p>
+  <div class="by"><span>By <b>The HODL Bar Desk</b></span><span>${esc(f.date)}</span><span>${f.read} min read</span></div>
+  <div class="hero">${f.img?`<img src="${img(f)}" alt="Still from File ${f.n}, ${esc(f.title)}">`:`<div class="soonph" style="aspect-ratio:9/16;border-radius:4px">FILE 12</div>`}<div><p>File ${f.n} · <b>${esc(f.title)}</b><br>This article goes deeper than the reel. Watch the Captain explain it in under two minutes.</p>${watch}</div></div>
+  ${f.body}
+  <div class="cta">${f.ig?`<a href="${f.ig}" target="_blank" rel="noopener">Watch the reel</a>`:f.soon?`<span>Reel drops soon</span>`:`<a href="${IG}reels/">Watch the reel</a>`}<a href="${IG}" style="background:#b3261e">Follow and get engraved</a></div>
+  <p class="disc">Educational content, not financial advice. Do your own research. Stay calm. Stay liquid.</p></div></article>
+  <div class="pn">${prev?`<button class="ib" data-go="${prev.n}">◀ File ${prev.n}: ${esc(prev.title)}</button>`:"<span></span>"}${next?`<button class="ib" data-go="${next.n}">File ${next.n}: ${esc(next.title)} ▶</button>`:"<span></span>"}</div></div>`;
+ $("abody").querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>go("file-"+b.dataset.go));
+ show("article");$("abody").scrollTop=0;document.title=`File ${f.n}: ${f.title} · Captain Cold Storage`}
+
+/* ---------- hall ---------- */
+let hallBuilt=false;
+const FOLLOWERS=73,SEATS=200;
+function buildHall(){if(hallBuilt)return;hallBuilt=true;const N=FOLLOWERS,pct=Math.floor(N/SEATS*100);
+ $("hc").innerHTML=`${N}<small> / ${SEATS}</small>`;$("hp").textContent=`${pct}% of the way`;$("hb").style.width=pct+"%";$("hl").textContent=`${SEATS-N} seats still open`}
+
+/* ---------- crew ---------- */
+const CREW=[["cap","Captain Cold Storage","Owner of the HODL Bar","Calm, patient, allergic to leverage. Has seen every crash and is still pouring beers. Keeps his savings where hackers can't reach them.",[["Patience",99],["Panic",2],["Leverage",0],["Wisdom",95]]],
+ ["pete","Paper Hands Pete","Regular, professional panicker","Buys tops, sells bottoms, and asks the questions everyone is too shy to ask. Every file starts with Pete losing his mind.",[["Panic",98],["FOMO",95],["Patience",6],["Heart",100]]],
+ [null,"Ivy","Followers Hall host","Runs the Wall of Names and welcomes every new legend. Never forgets a name, never misses a newcomer.",[["Memory",100],["Hospitality",97],["Panic",10],["Style",92]]]];
+$("crewg").innerHTML=CREW.map(([im,n,r,p,s])=>`<div class="ch">${im?`<div class="ph" style="background-image:url(img/${im}.jpg)"></div>`:`<div class="ph iv">IVY</div>`}<div class="tx"><h4>${n}</h4><div class="role">${r}</div><p>${p}</p>${s.map(([k,v])=>`<div class="st"><span>${k}</span><i><b style="width:${v}%"></b></i><em>${v}</em></div>`).join("")}</div></div>`).join("");
+
+/* ---------- socials ---------- */
+$("copy").onclick=async()=>{try{await navigator.clipboard.writeText("https://captaincoldstorage.xyz");$("copy").textContent="Copied"}catch(e){$("copy").textContent="captaincoldstorage.xyz"}};
+
+/* ---------- arcade ---------- */
+const gc=$("gc"),g=gc.getContext("2d"),GW=480,GH=640;
+const GOOD=[["BTC",50,"#f7931a"],["ETH",30,"#8c9eff"],["SOL",20,"#14f195"]];
+const BAD=[["RUG","02","Rugged. Always check that liquidity is locked."],["HONEYPOT","03","Honeypot. Test a tiny sell before you buy."],["FREE AIRDROP","04","Drained. Never sign claims from random links."],["VIP SIGNALS","05","You were the guru's exit liquidity."],["2X GIVEAWAY","06","Send first, get double? Never."],["100X LEVERAGE","07","Liquidated. No leverage, ever."]];
+let G=null,keys={},best=0;try{best=+localStorage.getItem("ccs_best")||0}catch(e){}$("best").textContent=best;
+function newGame(){G={x:GW/2,lives:3,score:0,items:[],t:0,spawn:0,slow:0,msg:"",msgT:0,over:false,last:null,run:true,shake:0}}
+function spawn(){const r=Math.random(),sp=(150+G.t*4)*(G.slow>0?.4:1);
+ if(r<.08)G.items.push({k:"dca",x:30+Math.random()*(GW-60),y:-20,v:sp*.8});
+ else if(r<.42+Math.min(.2,G.t/300)){const b=BAD[Math.floor(Math.random()*BAD.length)];G.items.push({k:"bad",b,x:60+Math.random()*(GW-120),y:-20,v:sp})}
+ else{const c=GOOD[Math.random()<.3?0:Math.random()<.5?1:2];G.items.push({k:"good",c,x:30+Math.random()*(GW-60),y:-20,v:sp})}}
+function step(dt){if(!G||!G.run)return;G.t+=dt;G.slow=Math.max(0,G.slow-dt);G.msgT=Math.max(0,G.msgT-dt);G.shake=Math.max(0,G.shake-dt);
+ const spd=420;if(keys.l)G.x-=spd*dt;if(keys.r)G.x+=spd*dt;G.x=Math.max(50,Math.min(GW-50,G.x));
+ G.spawn-=dt;if(G.spawn<=0){spawn();G.spawn=Math.max(.32,.9-G.t*.012)}
+ const f=G.slow>0?.4:1;
+ for(const it of G.items){it.y+=it.v*dt*f;
+  const w=it.k==="bad"?g.measureText(it.b[0]).width/2+12:18;
+  if(it.y>GH-78&&it.y<GH-40&&Math.abs(it.x-G.x)<46+w*.6&&!it.hit){it.hit=true;
+   if(it.k==="good"){G.score+=it.c[1];tone(it.c[0]==="BTC"?1568:1175,.12,"triangle",.05)}
+   else if(it.k==="dca"){G.slow=4;G.msg="DCA: the market slows down. Breathe.";G.msgT=2;tone(660,.4,"sine",.06,0,990)}
+   else{G.lives--;G.last=it.b;G.msg=it.b[2];G.msgT=2.4;G.shake=.4;tone(180,.5,"sawtooth",.07,0,60);if(G.lives<=0){G.run=false;G.over=true;if(G.score>best){best=G.score;try{localStorage.setItem("ccs_best",best)}catch(e){}$("best").textContent=best}}}}}
+ G.items=G.items.filter(i=>!i.hit&&i.y<GH+30)}
+function rr(x,y,w,h,r){g.beginPath();g.roundRect?g.roundRect(x,y,w,h,r):g.rect(x,y,w,h)}
+function draw(){g.save();if(G&&G.shake)g.translate((Math.random()-.5)*10,(Math.random()-.5)*10);
+ const bg=g.createLinearGradient(0,0,0,GH);bg.addColorStop(0,G&&G.slow?"#4a2a0c":"#24120a");bg.addColorStop(1,"#0d0604");g.fillStyle=bg;g.fillRect(-10,-10,GW+20,GH+20);
+ g.strokeStyle="rgba(255,181,71,.08)";for(let y=(performance.now()/20)%40;y<GH;y+=40){g.beginPath();g.moveTo(0,y);g.lineTo(GW,y);g.stroke()}
+ if(!G){g.fillStyle="#ffe9c7";g.textAlign="center";g.font="900 34px 'Exo 2'";g.fillText("COLD STORAGE RUN",GW/2,250);g.font="500 18px 'Exo 2'";g.fillStyle="#c9a88a";g.fillText("Catch coins. Dodge scams.",GW/2,290);g.fillStyle="#f2c14e";g.font="700 20px 'Exo 2'";g.fillText("Press START",GW/2,360);g.restore();return}
+ g.font="900 15px 'Exo 2'";g.textAlign="center";g.textBaseline="middle";
+ for(const it of G.items){if(it.k==="good"){g.fillStyle=it.c[2];g.beginPath();g.arc(it.x,it.y,18,0,7);g.fill();g.fillStyle="rgba(255,255,255,.35)";g.beginPath();g.arc(it.x-5,it.y-6,6,0,7);g.fill();g.fillStyle="#0b0b0b";g.font="900 11px 'Exo 2'";g.fillText(it.c[0],it.x,it.y+1)}
+  else if(it.k==="dca"){g.fillStyle="#ffb547";g.save();g.translate(it.x,it.y);g.rotate(Math.PI/4);g.fillRect(-14,-14,28,28);g.restore();g.fillStyle="#2a1205";g.font="900 11px 'Exo 2'";g.fillText("DCA",it.x,it.y+1)}
+  else{g.font="900 14px 'Exo 2'";const w=g.measureText(it.b[0]).width+20;g.fillStyle="#3a0b12";rr(it.x-w/2,it.y-14,w,28,6);g.fill();g.strokeStyle="#ff5a5a";g.lineWidth=2;g.stroke();g.fillStyle="#ffb3b3";g.fillText(it.b[0],it.x,it.y+1)}}
+ const vx=G.x,vy=GH-60;const vg=g.createLinearGradient(0,vy-24,0,vy+24);vg.addColorStop(0,"#e8f8ff");vg.addColorStop(1,"#e08a2c");g.fillStyle=vg;rr(vx-46,vy-22,92,44,10);g.fill();g.strokeStyle="#fff";g.lineWidth=2;g.stroke();g.fillStyle="#2a1205";g.font="900 13px 'Exo 2'";g.fillText("COLD",vx,vy-5);g.fillText("STORAGE",vx,vy+10);
+ g.textAlign="left";g.fillStyle="#fff";g.font="900 20px 'Exo 2'";g.fillText("SCORE "+G.score,14,24);g.textAlign="right";g.fillStyle="#ff8a8a";g.fillText("♥".repeat(Math.max(0,G.lives)),GW-14,24);
+ if(G.slow){g.textAlign="center";g.fillStyle="#ffb547";g.font="700 14px 'Exo 2'";g.fillText("DCA MODE "+G.slow.toFixed(1)+"s",GW/2,24)}
+ if(G.msgT&&!G.over){g.textAlign="center";g.fillStyle="rgba(0,0,0,.6)";g.fillRect(0,GH/2-30,GW,60);g.fillStyle="#fff";g.font="700 17px 'Exo 2'";g.fillText(G.msg,GW/2,GH/2)}
+ if(G.over){g.fillStyle="rgba(2,4,12,.85)";g.fillRect(0,0,GW,GH);g.textAlign="center";g.fillStyle="#ff5a5a";g.font="900 36px 'Exo 2'";g.fillText("GAME OVER",GW/2,200);g.fillStyle="#fff";g.font="700 24px 'Exo 2'";g.fillText("Score "+G.score+"   Best "+best,GW/2,250);
+  if(G.last){g.fillStyle="#f2c14e";g.font="700 17px 'Exo 2'";g.fillText(G.last[2],GW/2,310);g.fillStyle="#c9a88a";g.font="500 16px 'Exo 2'";g.fillText("Read File "+G.last[1]+" in The Files to learn more.",GW/2,340)}
+  g.fillStyle="#ffe9c7";g.font="700 18px 'Exo 2'";g.fillText("Press START to play again",GW/2,420)}
+ g.restore()}
+let gl=performance.now();(function loop(n){const dt=Math.min(.04,(n-gl)/1000);gl=n;if(document.querySelector(".scr.on")?.id==="arcade"){step(dt);draw()}requestAnimationFrame(loop)})(gl);
+$("gs").onclick=()=>{ac();newGame();ok();$("gs").textContent="RESTART"};
+const hold=(el,k)=>{el.addEventListener("pointerdown",e=>{e.preventDefault();keys[k]=true});["pointerup","pointerleave","pointercancel"].forEach(ev=>el.addEventListener(ev,()=>keys[k]=false))};
+hold($("gl"),"l");hold($("gr"),"r");
+gc.addEventListener("pointermove",e=>{if(!G||e.pointerType==="mouse"&&!e.buttons)return;const r=gc.getBoundingClientRect();G.x=(e.clientX-r.left)/r.width*GW});
+gc.addEventListener("pointerdown",e=>{if(!G||G.over){$("gs").click();return}const r=gc.getBoundingClientRect();G.x=(e.clientX-r.left)/r.width*GW});
+addEventListener("keydown",e=>{if(document.querySelector(".scr.on")?.id!=="arcade")return;if(e.key==="ArrowLeft"||e.key==="a")keys.l=true;if(e.key==="ArrowRight"||e.key==="d")keys.r=true;if(e.key===" "&&(!G||G.over)){e.preventDefault();$("gs").click()}});
+addEventListener("keyup",e=>{if(e.key==="ArrowLeft"||e.key==="a")keys.l=false;if(e.key==="ArrowRight"||e.key==="d")keys.r=false});
+
+/* start */
+if(location.hash){booted="done";glow=1;flick=1;route()}
+}
+</script>
+</body>
+</html>
