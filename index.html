@@ -24,7 +24,7 @@ a{color:inherit}
 .scr{position:fixed;inset:0;display:none;flex-direction:column;z-index:2}
 .scr.on{display:flex;animation:in .5s ease both}
 @keyframes in{from{opacity:0;filter:blur(6px)}to{opacity:1;filter:none}}
-.scan{position:fixed;inset:0;pointer-events:none;z-index:50;background:repeating-linear-gradient(0deg,rgba(0,0,0,.14) 0 1px,transparent 1px 3px);mix-blend-mode:multiply}
+.scan{position:fixed;inset:0;pointer-events:none;z-index:50;background:repeating-linear-gradient(0deg,rgba(0,0,0,.14) 0 1px,transparent 1px 3px)}
 .vig{position:fixed;inset:0;pointer-events:none;z-index:49;background:radial-gradient(ellipse at 50% 45%,transparent 50%,rgba(0,0,10,.7))}
 #flash{position:fixed;inset:0;background:#fff0d6;opacity:0;pointer-events:none;z-index:60;transition:opacity .35s}
 
@@ -281,8 +281,8 @@ a{color:inherit}
   <h2 class="rt">Find the Captain</h2>
   <p class="rs">New files drop on Instagram. Follow to get engraved in the Followers Hall, and share a file with a friend who needs it.</p>
   <div class="soc">
-   <div class="sc ig"><h4>Instagram</h4><p>@captaincoldstorage2026. Every file, every Followers Hall update.</p><a href="https://www.instagram.com/captaincoldstorage2026/">Follow</a></div>
-   <div class="sc"><h4>All reels</h4><p>Binge every file, from File 01 to the latest one.</p><a href="https://www.instagram.com/captaincoldstorage2026/reels/">Watch reels</a></div>
+   <div class="sc ig"><h4>Instagram</h4><p>@captaincoldstorage2026. Every file, every Followers Hall update.</p><a href="https://www.instagram.com/captaincoldstorage2026/" target="_blank" rel="noopener">Follow</a></div>
+   <div class="sc"><h4>All reels</h4><p>Binge every file, from File 01 to the latest one.</p><a href="https://www.instagram.com/captaincoldstorage2026/reels/" target="_blank" rel="noopener">Watch reels</a></div>
    <div class="sc"><h4>Share this site</h4><p>captaincoldstorage.xyz</p><button class="off" id="copy" style="border:0;cursor:pointer">Copy link</button></div>
    <div class="sc"><h4>TikTok · YouTube · X</h4><p>The Captain is warming up new channels.</p><span class="off">Coming soon</span></div>
   </div>
@@ -308,14 +308,15 @@ const $=id=>document.getElementById(id);
 
 /* ---------- sky: glass towers in fog ---------- */
 const cv=$("sky"),cx=cv.getContext("2d");let W,H,DPR;
-function size(){DPR=Math.min(2,devicePixelRatio||1);W=cv.width=innerWidth*DPR;H=cv.height=innerHeight*DPR}
-size();addEventListener("resize",size);
+const SAFARI=/^((?!chrome|chromium|android|crios|fxios|edg).)*safari/i.test(navigator.userAgent);let Q=SAFARI?1:2,slow=0,frozen=false;
+function size(){DPR=Math.min(Q>=2?2:1,devicePixelRatio||1);W=cv.width=innerWidth*DPR;H=cv.height=innerHeight*DPR}
+size();addEventListener("resize",()=>{size();if(frozen){frozen=false;last=performance.now();requestAnimationFrame(frame)}});
 const COLS=["255,170,70","255,170,70","120,225,150","255,236,205","255,110,190"];
 const WORDS=["HODL","DCA","BTC","WAGMI","SATS","BULLISH","MOON","GM","CALM","STACK","LONG","HODL","DCA","BTC"];
 const T=[];for(let i=0;i<140;i++)T.push({wd:Math.random()<.45?WORDS[i%WORDS.length]:null,x:(Math.random()*2-1)*22,z:Math.random()*60+2,h:Math.random()*Math.random()*9+1,w:Math.random()*.8+.35,p:Math.random()*6,c:COLS[Math.random()<.06?4:Math.floor(Math.random()*4)]});
 const D=[];for(let i=0;i<90;i++)D.push({x:(Math.random()*2-1)*20,y:Math.random()*8,z:Math.random()*50+2,s:Math.random()});
 let camZ=0,glow=0,dim=1,orb=0,tm=0,flick=1,last=performance.now();
-function frame(now){const dt=Math.min(.05,(now-last)/1000);last=now;tm+=dt;camZ+=dt*1.6;
+function frame(now){if(frozen)return;const w0=performance.now();const dt=Math.min(.05,(now-last)/1000);last=now;tm+=dt;camZ+=dt*1.6;
  const g=cx.createLinearGradient(0,0,0,H);g.addColorStop(0,"#0a0402");g.addColorStop(.55,"#2a1208");g.addColorStop(1,"#0d0503");cx.fillStyle=g;cx.fillRect(0,0,W,H);
  const f=Math.min(W,H)*.9,hz=H*.56,cam=1.6,mid=W/2+Math.sin(tm*.15)*W*.03,GL=glow*flick;
  T.sort((a,b)=>((b.z-camZ)%60+60)%60-((a.z-camZ)%60+60)%60);
@@ -326,14 +327,16 @@ function frame(now){const dt=Math.min(.05,(now-last)/1000);last=now;tm+=dt;camZ+
   cx.fillStyle=gg;cx.fillRect(sx-w/2,yt,w,yb-yt);
   cx.fillStyle=`rgba(255,240,220,${a*pulse})`;cx.fillRect(sx-w/2,yt,w,Math.max(1,2*DPR*fog));
   cx.fillStyle=`rgba(${t.c},${a*.16})`;cx.fillRect(sx-w/2,yb,w,(yb-yt)*.25);
-  if(t.wd&&w>18*DPR&&yb-yt>w*1.6){const fs=Math.min(w*.42,34*DPR),L=t.wd.replace(/ /g,""),n=Math.min(L.length,Math.floor((yb-yt)*.9/(fs*1.05)));if(n>=L.length){
-   cx.save();cx.font=`900 ${fs}px "Exo 2",sans-serif`;cx.textAlign="center";cx.textBaseline="middle";cx.shadowColor=`rgba(${t.c},${Math.min(1,a*2)})`;cx.shadowBlur=fs*.6;cx.fillStyle=`rgba(255,246,232,${Math.min(.6,a*1.2)})`;
+  if(t.wd&&Q>0&&w>18*DPR&&yb-yt>w*1.6){const fs=Math.min(w*.42,34*DPR),L=t.wd.replace(/ /g,""),n=Math.min(L.length,Math.floor((yb-yt)*.9/(fs*1.05)));if(n>=L.length){
+   cx.save();cx.font=`900 ${fs}px "Exo 2",sans-serif`;cx.textAlign="center";cx.textBaseline="middle";if(Q>=2){cx.shadowColor=`rgba(${t.c},${Math.min(1,a*2)})`;cx.shadowBlur=fs*.6}else{cx.lineJoin="round";cx.lineWidth=fs*.32;cx.strokeStyle=`rgba(${t.c},${Math.min(.35,a*.7)})`;}cx.fillStyle=`rgba(255,246,232,${Math.min(.6,a*1.2)})`;
    const word=t.wd.split(" ");let txt=word.length>1&&n<L.length?word[0]:t.wd;txt=txt.slice(0,n);const tot=txt.length*fs*1.05;let y0=yt+Math.max(fs,((yb-yt)*.55-tot/2));
-   for(const ch of txt){if(ch===" "){y0+=fs*.5;continue}cx.fillText(ch,sx,y0);y0+=fs*1.05}cx.restore()}}}
+   for(const ch of txt){if(ch===" "){y0+=fs*.5;continue}if(Q<2)cx.strokeText(ch,sx,y0);cx.fillText(ch,sx,y0);y0+=fs*1.05}cx.restore()}}}
  for(const d of D){const z=((d.z-camZ*1.4)%50+50)%50+1;const sx=mid+d.x/z*f,sy=hz+(cam-d.y)/z*f;const a=(1-z/50)*.8*dim;
   cx.fillStyle=`rgba(255,205,140,${a})`;cx.beginPath();cx.arc(sx,sy,(1+d.s*2)*DPR*(4/z+.3),0,7);cx.fill();}
  const fg=cx.createLinearGradient(0,hz-H*.12,0,hz+H*.25);fg.addColorStop(0,"rgba(255,110,190,0)");fg.addColorStop(.45,`rgba(255,110,170,${.10*dim*GL})`);fg.addColorStop(.6,`rgba(255,150,60,${.16*dim})`);fg.addColorStop(1,"rgba(40,15,5,0)");cx.fillStyle=fg;cx.fillRect(0,hz-H*.12,W,H*.37);
  if(orb>0){const r=Math.min(W,H)*.05*orb;const og=cx.createRadialGradient(W/2,H*.42,0,W/2,H*.42,r*6);og.addColorStop(0,`rgba(255,245,220,${.95*orb})`);og.addColorStop(.15,`rgba(255,190,90,${.6*orb})`);og.addColorStop(1,"rgba(255,120,40,0)");cx.fillStyle=og;cx.fillRect(0,0,W,H);}
+ const cost=performance.now()-w0;slow=cost>28?slow+1:Math.max(0,slow-1);
+ if(slow>8){slow=0;if(Q>0){Q--;size()}else{frozen=true;return}}
  requestAnimationFrame(frame)}
 requestAnimationFrame(frame);
 
@@ -402,13 +405,13 @@ $("fgrid").innerHTML=[...FILES].reverse().map(f=>`<button class="card" data-n="$
 document.querySelectorAll("#files [data-n]").forEach(c=>{c.onclick=()=>go("file-"+c.dataset.n);c.onkeydown=e=>{if(e.key==="Enter")go("file-"+c.dataset.n)}});
 function openArticle(n){const i=FILES.findIndex(f=>f.n===n);if(i<0)return show("files");const f=FILES[i];
  const prev=FILES[i-1],next=FILES[i+1];
- const watch=f.ig?`<a class="w" href="${f.ig}" target="_blank" rel="noopener">Watch File ${f.n} on Instagram</a>`:f.soon?`<span class="w" style="background:#ccc;color:#444">Reel drops soon</span>`:`<a class="w" href="${IG}reels/">Watch on Instagram</a>`;
+ const watch=f.ig?`<a class="w" href="${f.ig}" target="_blank" rel="noopener">Watch File ${f.n} on Instagram</a>`:f.soon?`<span class="w" style="background:#ccc;color:#444">Reel drops soon</span>`:`<a class="w" href="${IG}reels/" target="_blank" rel="noopener">Watch on Instagram</a>`;
  $("abody").innerHTML=`<div class="wrap"><article class="paper"><div class="mast">THE COLD STORAGE TIMES<span>File ${f.n}</span></div><div class="art">
   <div class="kick">${esc(f.tag)}</div><h1>${esc(f.headline)}</h1><p class="dk">${esc(f.dek)}</p>
   <div class="by"><span>By <b>The HODL Bar Desk</b></span><span>${esc(f.date)}</span><span>${f.read} min read</span></div>
   <div class="hero">${f.img?`<img src="${img(f)}" alt="Still from File ${f.n}, ${esc(f.title)}">`:`<div class="soonph" style="aspect-ratio:9/16;border-radius:4px">FILE 12</div>`}<div><p>File ${f.n} · <b>${esc(f.title)}</b><br>This article goes deeper than the reel. Watch the Captain explain it in under two minutes.</p>${watch}</div></div>
   ${f.body}
-  <div class="cta">${f.ig?`<a href="${f.ig}" target="_blank" rel="noopener">Watch the reel</a>`:f.soon?`<span>Reel drops soon</span>`:`<a href="${IG}reels/">Watch the reel</a>`}<a href="${IG}" style="background:#b3261e">Follow and get engraved</a></div>
+  <div class="cta">${f.ig?`<a href="${f.ig}" target="_blank" rel="noopener">Watch the reel</a>`:f.soon?`<span>Reel drops soon</span>`:`<a href="${IG}reels/" target="_blank" rel="noopener">Watch the reel</a>`}<a href="${IG}" style="background:#b3261e" target="_blank" rel="noopener">Follow and get engraved</a></div>
   <p class="disc">Educational content, not financial advice. Do your own research. Stay calm. Stay liquid.</p></div></article>
   <div class="pn">${prev?`<button class="ib" data-go="${prev.n}">◀ File ${prev.n}: ${esc(prev.title)}</button>`:"<span></span>"}${next?`<button class="ib" data-go="${next.n}">File ${next.n}: ${esc(next.title)} ▶</button>`:"<span></span>"}</div></div>`;
  $("abody").querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>go("file-"+b.dataset.go));
@@ -480,5 +483,6 @@ addEventListener("keyup",e=>{if(e.key==="ArrowLeft"||e.key==="a")keys.l=false;if
 if(location.hash){booted="done";glow=1;flick=1;route()}
 }
 </script>
+<script>document.addEventListener("click",e=>{const a=e.target.closest&&e.target.closest("a[href]");if(!a)return;let u;try{u=new URL(a.href,location.href)}catch(x){return}if(u.host&&u.host!==location.host){e.preventDefault();window.open(u.href,"_blank","noopener")}},true);</script>
 </body>
 </html>
