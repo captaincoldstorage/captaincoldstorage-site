@@ -196,6 +196,39 @@ a{color:inherit}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 .ib.fol{background:var(--gold);color:#1a0f08;border-color:var(--gold);font-weight:700;text-decoration:none;display:inline-grid;place-items:center}
+
+/* article: white newspaper page */
+#article{background:#fff;color:#121212}
+#article .bar{background:#fff;border-bottom:1px solid #dfdfdf;box-shadow:none}
+#article .bar .hb,#article .bar .rn{color:#121212;text-shadow:none}
+#article .bar i{background:#121212;box-shadow:none}
+#article .ib{background:#fff;color:#121212;border:1px solid #121212;box-shadow:none;text-shadow:none}
+#article .ib:hover{background:#121212;color:#fff}
+#article .wrap{padding-top:0}
+#article .paper{max-width:720px;background:#fff;color:#121212;border-radius:0;box-shadow:none;margin-bottom:28px}
+#article .mast{display:grid;grid-template-columns:1fr auto 1fr;align-items:end;padding:18px 0 10px;border-bottom:1px solid #121212;margin:0 clamp(18px,5vw,56px)}
+#article .mast b{font:700 clamp(24px,4.2vw,36px)/1 "Source Serif 4",Georgia,serif;letter-spacing:-.01em;text-align:center}
+#article .mast .ml,#article .mast .mr{font:600 12px "Libre Franklin";color:#5a5a5a;text-transform:uppercase;letter-spacing:.06em}
+#article .mast .mr{text-align:right}
+#article .art{padding:26px clamp(18px,5vw,56px) 40px;font:19px/1.65 "Source Serif 4",Georgia,serif;color:#121212}
+#article .art .kick{color:#5a5a5a;font:700 12px "Libre Franklin";letter-spacing:.1em;text-transform:uppercase}
+#article .art h1{font:700 clamp(30px,4.4vw,44px)/1.13 "Source Serif 4",Georgia,serif;letter-spacing:-.015em;color:#121212}
+#article .art .dk{font:400 21px/1.45 "Source Serif 4",Georgia,serif;color:#363636}
+#article .by{color:#5a5a5a;border-color:#dfdfdf}
+#article .art h3{font:700 22px/1.3 "Libre Franklin",sans-serif;color:#121212;margin:1.7em 0 .5em}
+#article .art .lead{font-size:1em;color:#121212}
+#article .art a{color:#326891}
+#article .pull{border-left:3px solid #121212;color:#121212;font:400 italic 26px/1.35 "Source Serif 4",Georgia,serif}
+#article .box{background:#f7f7f5;color:#121212;border-left:4px solid #121212;border-radius:0;font:500 16px/1.6 "Libre Franklin"}
+#article .box b{color:#121212}
+#article .hero{background:#f7f7f5;color:#121212;border-radius:0;border-top:1px solid #dfdfdf;border-bottom:1px solid #dfdfdf}
+#article .hero p{color:#363636}
+#article .hero .w{background:#121212;color:#fff}
+#article .cta{border-top:1px solid #121212}
+#article .cta a{background:#121212}
+#article .pn .ib{font:600 14px "Libre Franklin"}
+@media (max-width:640px){#article .art{font-size:18px}#article .mast{grid-template-columns:1fr}#article .mast .ml,#article .mast .mr{display:none}}
+body.reading .scan,body.reading .vig,body.reading #sky{display:none}
 </style>
 </head>
 <body>
@@ -351,7 +384,7 @@ function introSound(){[73.4,110,146.8].forEach((f,i)=>{tone(f,6,"sawtooth",.035,
 
 /* ---------- navigation ---------- */
 const ROOMS=["files","hall","arcade","socials","crew"];
-function show(id){document.querySelectorAll(".scr").forEach(s=>s.classList.toggle("on",s.id===id));dim=id==="boot"||id==="menu"?1:.45;$("skip").style.display="none"}
+function show(id){document.body.classList.toggle("reading",id==="article");document.querySelectorAll(".scr").forEach(s=>s.classList.toggle("on",s.id===id));dim=id==="boot"||id==="menu"?1:.45;$("skip").style.display="none"}
 function loadThen(fn){const L=$("load"),b=$("lb");L.style.display="block";b.style.transition="none";b.style.width="0";requestAnimationFrame(()=>{b.style.transition="width .45s";b.style.width="100%"});setTimeout(()=>{L.style.display="none";fn()},500)}
 function route(){const h=location.hash.slice(1);if(!h){return}
  if(h==="menu")return show("menu");
@@ -406,10 +439,10 @@ document.querySelectorAll("#files [data-n]").forEach(c=>{c.onclick=()=>go("file-
 function openArticle(n){const i=FILES.findIndex(f=>f.n===n);if(i<0)return show("files");const f=FILES[i];
  const prev=FILES[i-1],next=FILES[i+1];
  const watch=f.ig?`<a class="w" href="${f.ig}" target="_blank" rel="noopener">Watch File ${f.n} on Instagram</a>`:f.soon?`<span class="w" style="background:#ccc;color:#444">Reel drops soon</span>`:`<a class="w" href="${IG}reels/" target="_blank" rel="noopener">Watch on Instagram</a>`;
- $("abody").innerHTML=`<div class="wrap"><article class="paper"><div class="mast">THE COLD STORAGE TIMES<span>File ${f.n}</span></div><div class="art">
+ $("abody").innerHTML=`<div class="wrap"><article class="paper"><div class="mast"><span class="ml">File ${f.n}</span><b>The Cold Storage Times</b><span class="mr">${esc(f.date)}</span></div><div class="art">
   <div class="kick">${esc(f.tag)}</div><h1>${esc(f.headline)}</h1><p class="dk">${esc(f.dek)}</p>
   <div class="by"><span>By <b>The HODL Bar Desk</b></span><span>${esc(f.date)}</span><span>${f.read} min read</span></div>
-  <div class="hero">${f.img?`<img src="${img(f)}" alt="Still from File ${f.n}, ${esc(f.title)}">`:`<div class="soonph" style="aspect-ratio:9/16;border-radius:4px">FILE 12</div>`}<div><p>File ${f.n} · <b>${esc(f.title)}</b><br>This article goes deeper than the reel. Watch the Captain explain it in under two minutes.</p>${watch}</div></div>
+  <div class="hero">${f.img?`<img src="${img(f)}" alt="Still from File ${f.n}, ${esc(f.title)}">`:`<div class="soonph" style="aspect-ratio:9/16;border-radius:4px">FILE ${f.n}</div>`}<div><p>File ${f.n} · <b>${esc(f.title)}</b><br>This article goes deeper than the reel. Watch the Captain explain it in under two minutes.</p>${watch}</div></div>
   ${f.body}
   <div class="cta">${f.ig?`<a href="${f.ig}" target="_blank" rel="noopener">Watch the reel</a>`:f.soon?`<span>Reel drops soon</span>`:`<a href="${IG}reels/" target="_blank" rel="noopener">Watch the reel</a>`}<a href="${IG}" style="background:#b3261e" target="_blank" rel="noopener">Follow and get engraved</a></div>
   <p class="disc">Educational content, not financial advice. Do your own research. Stay calm. Stay liquid.</p></div></article>
@@ -419,7 +452,7 @@ function openArticle(n){const i=FILES.findIndex(f=>f.n===n);if(i<0)return show("
 
 /* ---------- hall ---------- */
 let hallBuilt=false;
-const FOLLOWERS=73,SEATS=200;
+const FOLLOWERS=113,SEATS=200;
 function buildHall(){if(hallBuilt)return;hallBuilt=true;const N=FOLLOWERS,pct=Math.floor(N/SEATS*100);
  $("hc").innerHTML=`${N}<small> / ${SEATS}</small>`;$("hp").textContent=`${pct}% of the way`;$("hb").style.width=pct+"%";$("hl").textContent=`${SEATS-N} seats still open`}
 
