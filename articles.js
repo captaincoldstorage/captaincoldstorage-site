@@ -392,5 +392,106 @@ const FILES = [
 </ol>
 <p>And remember: the past doesn't promise the future.</p>
 <div class="box"><b>THE CAPTAIN'S TAKEAWAY</b><br>Same coin, different behavior. Breathe, stay calm, stay cold.</div>
+`},
+{
+ n:"14", slug:"ethereum-the-engine-of-crypto", title:"Ethereum: The Engine of Crypto", tag:"ETHEREUM · FUNDAMENTALS",
+ headline:"Ethereum Is Down 65%. Is It Dead, or Still the Engine of Crypto?",
+ dek:"Ether has fallen about 65% from its record, and the obituaries are back. Before you believe them, here is what Ethereum actually is, why most of crypto still runs on it, and what its history of crashes really tells us.",
+ date:"Nov 27, 2026", read:9, img:"14", ig:"https://www.instagram.com/reel/DgQ7OK6PQB7/",
+ body:`
+<p class="lead">"Captain! Ethereum is down 65%! Is it dead? And what even IS Ethereum?" Pete asked the question many people are asking right now. Ether, the coin behind Ethereum, trades around <b>$1,700</b>, roughly 65% below its all-time high. Headlines are calling it finished. The Captain has heard this before.</p>
+<h3>Bitcoin is money. Ethereum is a computer.</h3>
+<p>To understand Ethereum, start with what came before it. Bitcoin, launched in 2009, does one thing extremely well: it lets people send value to each other without a bank. Its blockchain is a public record of who owns what.</p>
+<p>In 2013, a 19-year-old programmer named <b>Vitalik Buterin</b> asked a bigger question: what if a blockchain could run <i>programs</i>, not just payments? He described the idea in a white paper, raised money in a public sale in 2014, and <b>Ethereum launched in July 2015</b>.</p>
+<p>The key invention is the <b>smart contract</b>: a piece of code that lives on the blockchain and executes automatically when its conditions are met. No company runs it, no bank approves it, and no one can quietly change it. If a contract says "when Alice sends 1 ETH, give her 100 tokens," it simply happens.</p>
+<h3>ETH is the fuel</h3>
+<p>Running code on thousands of computers around the world is not free. Every action on Ethereum, from sending a token to trading on an exchange, costs a small fee called <b>gas</b>, and gas is paid in ETH. That is why ETH is often called the fuel of the network: the more people use Ethereum, the more ETH is needed to power it. Since 2021, part of every fee is also <b>burned</b>, permanently removed from supply.</p>
+<blockquote class="pull">"Bitcoin is digital money. Ethereum is the engine that runs everything else."</blockquote>
+<h3>Not Bitcoin's little brother</h3>
+<p>Smart contracts made Ethereum the launchpad for most of what people now call "crypto":</p>
+<ul>
+<li><b>Tokens.</b> Anyone can create a new token in minutes using a standard template. That is why so many coins have an "Ethereum contract address."</li>
+<li><b>ICOs.</b> In 2017, thousands of projects raised money by selling tokens on Ethereum, for better and often for worse.</li>
+<li><b>DeFi.</b> Lending, borrowing and trading without a bank, run entirely by smart contracts.</li>
+<li><b>NFTs.</b> Digital ownership certificates for art, collectibles and game items.</li>
+<li><b>Stablecoins.</b> Digital dollars like USDT and USDC. Today, <b>more than half of all stablecoins still live on Ethereum.</b></li>
+</ul>
+<h3>Solana, BSC and Layer 2s: who is who?</h3>
+<p>Pete's next question is a common confusion: are Solana and BSC "Ethereum too"? Not exactly.</p>
+<ul>
+<li><b>BNB Smart Chain (BSC)</b> copied Ethereum's engine, the Ethereum Virtual Machine, so the same apps and wallets work on it. It is a separate chain that is compatible with Ethereum.</li>
+<li><b>Solana</b> built its own engine from scratch to compete directly with Ethereum on speed and cost.</li>
+<li><b>Layer 2 networks</b>, like <b>Base</b> and <b>Arbitrum</b>, are different: they are express lanes built on top of Ethereum. They process transactions faster and cheaper, then settle the results back on Ethereum, so they inherit its security.</li>
+</ul>
+<h3>A history written in crashes</h3>
+<p>Now to the scary part: the price. Ethereum has been declared dead many times. Here is the record:</p>
+<ol>
+<li>About <b>$0.31</b> per ETH in the 2014 sale.</li>
+<li>Up to about <b>$1,450</b> in January 2018, then down to around <b>$83</b> by December 2018, a fall of more than 90%.</li>
+<li>Up to about <b>$4,800</b> in 2021, then below <b>$900</b> in 2022.</li>
+<li>A new record near <b>$4,953</b> in August 2025.</li>
+<li>Today, around <b>$1,700</b>.</li>
+</ol>
+<p>Each of those crashes came with confident predictions that Ethereum was over. Each time, the network kept running, developers kept building, and usage kept growing.</p>
+<h3>What the network says, not the price</h3>
+<p>Price is the loudest signal, but not the only one. Since "The Merge" in 2022, Ethereum is secured by <b>staking</b> instead of mining: holders lock up ETH to help validate transactions and earn a reward. Today, <b>more than a third of all ETH</b> is staked. That means a large share of holders have chosen to lock their coins into the network rather than sell them, even during a deep drawdown.</p>
+<p>None of this guarantees the price will recover. Ethereum faces real competition, fees and complexity remain challenges, and past cycles do not promise future ones. But "down 65%" and "dead" are not the same thing.</p>
+<div class="box"><b>THE CAPTAIN'S TAKEAWAY</b><br>Ethereum isn't Bitcoin's little brother. It's the engine most of crypto runs on. Learn what you hold, ignore the obituaries, and never invest more than you can leave alone through a crash. Stay cold. Stay liquid.</div>
+`},
+{
+ n:"15", slug:"mining-how-bitcoin-is-born", title:"Mining: How Bitcoin Is Born", tag:"BITCOIN · MINING",
+ headline:"Mining Explained: How New Bitcoin Is Born, and Why You Can't Do It From Home",
+ dek:"Ads promise $50 a day from a $99 machine. Meanwhile, the world's biggest miners are struggling and turning their farms into AI data centers. Here is how Bitcoin mining really works, from Satoshi's first block to today's industrial gold rush.",
+ date:"Nov 30, 2026", read:10, img:"15", ig:"", soon:true,
+ body:`
+<p class="lead">"Captain! A $99 machine that mines $50 a day! I'm quitting my job!" Pete had seen the ad, and he was ready to quit. The Captain put his beer down. "Before you quit anything, let me tell you how mining was born."</p>
+<h3>January 3, 2009: the first block</h3>
+<p>On January 3, 2009, a person or group using the name <b>Satoshi Nakamoto</b> ran the Bitcoin software on an ordinary computer and created the very first block, known as the <b>genesis block</b>. It came with a reward of <b>50 brand-new bitcoins</b>. In that moment, mining was born, and for the first months, Satoshi was almost the only miner on Earth.</p>
+<h3>Think of gold</h3>
+<p>The easiest way to understand mining is gold. Gold miners dig deep into the earth with heavy machines, fuel and hard work. Gold is precious for two reasons: there is only a limited amount of it, and every year it gets harder to find. Rarity plus effort creates value.</p>
+<p>Bitcoin works the same way, except the mine is digital. Instead of shovels, miners use computers. Instead of rock, they process data. And instead of nuggets, they earn newly created bitcoin.</p>
+<blockquote class="pull">"Mining is the only way new bitcoins are born. No bank. No printer."</blockquote>
+<h3>The notebook, the fingerprint and the magic number</h3>
+<p>Bitcoin keeps a giant public notebook, the blockchain. About <b>every 10 minutes</b>, a new page, called a <b>block</b>, is added. Each block contains the latest transactions and a link to the previous block, which is why it is called a chain.</p>
+<p>Here is the clever part. Every block gets a digital fingerprint, called a <b>hash</b>, produced by a mathematical lock named <b>SHA-256</b>. Change a single letter in the block, and the fingerprint changes completely and unpredictably. Bitcoin only accepts a block whose fingerprint starts with a long row of zeros.</p>
+<p>To get there, miners change one free number in the block, called the <b>nonce</b>, and try again. And again. There is no formula and no shortcut: it is pure trial and error, like rolling a giant dice. All miners together make more than <b>a billion trillion guesses every second</b>. The first one to find a winning number, the "magic number," adds the block to the chain and receives the reward.</p>
+<h3>Why nobody can cheat, not even Satoshi</h3>
+<p>A natural question: couldn't the creator simply know the answer in advance? No. SHA-256 was published in 2001 and is a <b>one-way function</b>: easy to compute forward, practically impossible to reverse. Every miner's block is also different, because it includes their own reward address and transactions, so each is solving a different puzzle.</p>
+<p>After roughly 25 years of attacks by the world's best cryptographers, SHA-256 has never been broken. And in about 17 years, the Bitcoin network itself has never been hacked. Exchanges and personal wallets have been, but not the blockchain. This system is called <b>Proof of Work</b>: the zeros prove that real energy was spent.</p>
+<h3>A mine that is running out</h3>
+<p>Only <b>21 million bitcoins</b> will ever exist. About <b>20 million</b> have already been mined, roughly 95% of the total. Every four years, an event called the <b>halving</b> cuts the block reward in half:</p>
+<ol>
+<li>50 BTC per block in 2009</li>
+<li>25 BTC in 2012</li>
+<li>12.5 BTC in 2016</li>
+<li>6.25 BTC in 2020</li>
+<li><b>3.125 BTC</b> since 2024</li>
+</ol>
+<p>Like a gold mine where the last nuggets are the hardest to reach, the last bitcoins will trickle out more and more slowly, until around the year <b>2140</b>. When something is rare and more people want it, its value tends to grow over the years. Not every day, since the price can still fall sharply, but that is the logic behind the nickname <b>"digital gold."</b></p>
+<h3>From laptops to industrial farms</h3>
+<p>So why can't you mine from home today? Because everyone rushed to the mine:</p>
+<ul>
+<li><b>2009:</b> ordinary computer processors (CPUs) were enough.</li>
+<li><b>2010:</b> gamers discovered that graphics cards (GPUs) mined far faster, and the network's power grew roughly 20,000 times in a single year.</li>
+<li><b>2013:</b> specialized machines built only for Bitcoin, called <b>ASICs</b>, made everything else obsolete.</li>
+<li><b>Today:</b> giant mining farms run hundreds of thousands of machines and consume about as much electricity as a medium-sized country.</li>
+</ul>
+<p>The network also adjusts the difficulty every 2,016 blocks, roughly every two weeks, to keep blocks arriving every 10 minutes. The more miners join, the harder it gets. Recently, difficulty dropped by more than 9%, a sign that some miners have switched off their machines. Against this industry, a home laptop is a spoon against a thousand excavators.</p>
+<h3>What the "$99 miner" ads don't tell you</h3>
+<p>Small hobby miners do exist, and some are real devices. But their computing power is tiny compared to the network. On average, a typical $60 to $150 mini-miner would find a block about once every <b>18,000 years</b>. It is a lottery ticket, not an income. The only person guaranteed to make money from that ad is the seller.</p>
+<p>"Cloud mining" apps that promise a fixed daily profit are worse. Many mine nothing at all: they show growing numbers on your screen, sometimes pay early users with new users' deposits, and then disappear with the money. If an app guarantees mining profits, treat it as a red flag.</p>
+<h3>So who still mines, and what?</h3>
+<p>Mining today is dominated by large companies, mostly in the <b>United States, Russia and China</b>. What can be mined depends on the machine:</p>
+<ul>
+<li><b>Professional ASIC machines:</b> Bitcoin, Litecoin together with Dogecoin, and Zcash.</li>
+<li><b>Gaming graphics cards:</b> coins such as Ethereum Classic and Ravencoin.</li>
+<li><b>A normal computer:</b> Monero, earning only a few dollars a month.</li>
+</ul>
+<p>And some of the biggest names cannot be mined at all. <b>Ethereum</b> moved to staking in 2022, while <b>XRP</b> and <b>Solana</b> were never mineable.</p>
+<h3>The real math</h3>
+<p>A modern professional machine costs about <b>$2,300</b> and earns about <b>$7 of bitcoin per day</b> at current conditions. Electricity decides everything: at 5 cents per kilowatt-hour, it makes a small profit of roughly $2.90 a day. At 10 cents, it loses about $1.30 a day. Most homes pay far more than 10 cents.</p>
+<p>Even the giants are feeling it. Large public miners now spend about <b>$75,000 to produce one bitcoin</b>, more than its current market price. That is why many are turning their farms into data centers for artificial intelligence, where companies pay more for the same electricity and buildings. Together, miners have signed more than <b>$70 billion</b> in AI hosting deals.</p>
+<div class="box"><b>THE CAPTAIN'S TAKEAWAY</b><br>Mining isn't a side hustle anymore. It's a heavy industry, just like a real gold mine. Ignore the "$50 a day" ads, never pay for cloud-mining promises, and remember: for most people, buying a little bitcoin beats digging for it. Stay cold. Stay liquid.</div>
 `}
+
 ];
