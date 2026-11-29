@@ -24,8 +24,8 @@ a{color:inherit}
 .scr{position:fixed;inset:0;display:none;flex-direction:column;z-index:2}
 .scr.on{display:flex;animation:in .5s ease both}
 @keyframes in{from{opacity:0;filter:blur(6px)}to{opacity:1;filter:none}}
-.scan{position:fixed;inset:0;pointer-events:none;z-index:50;background:repeating-linear-gradient(0deg,rgba(0,0,0,.14) 0 1px,transparent 1px 3px)}
-.vig{position:fixed;inset:0;pointer-events:none;z-index:49;background:radial-gradient(ellipse at 50% 45%,transparent 50%,rgba(0,0,10,.7))}
+.scan{position:fixed;inset:0;pointer-events:none;z-index:1;background:repeating-linear-gradient(0deg,rgba(0,0,0,.14) 0 1px,transparent 1px 3px)}
+.vig{position:fixed;inset:0;pointer-events:none;z-index:1;background:radial-gradient(ellipse at 50% 45%,transparent 50%,rgba(0,0,10,.7))}
 #flash{position:fixed;inset:0;background:#fff0d6;opacity:0;pointer-events:none;z-index:60;transition:opacity .35s}
 
 /* boot */
@@ -229,6 +229,30 @@ a{color:inherit}
 #article .pn .ib{font:600 14px "Libre Franklin"}
 @media (max-width:640px){#article .art{font-size:18px}#article .mast{grid-template-columns:1fr}#article .mast .ml,#article .mast .mr{display:none}}
 body.reading .scan,body.reading .vig,body.reading #sky{display:none}
+
+/* ---- menu v2 ---- */
+#menu .body{position:relative}
+#menu .body::before{content:"";position:absolute;inset:-10% -5%;z-index:-1;pointer-events:none;background:radial-gradient(ellipse 55% 48% at 50% 46%,rgba(10,5,3,.86),rgba(10,5,3,.55) 55%,transparent 80%)}
+.brand p{letter-spacing:.04em;font-size:15px}
+.ring{flex-wrap:nowrap;gap:clamp(8px,2.2vw,30px)}
+.it{width:clamp(86px,13vw,140px);opacity:.5}
+.it.sel{opacity:1;transform:translateY(-10px) scale(1.08)}
+.it span{text-shadow:0 2px 10px #000,0 0 2px #000;letter-spacing:.12em}
+.it:nth-child(1){--ac:255,206,110}.it:nth-child(2){--ac:255,150,60}.it:nth-child(3){--ac:255,110,190}.it:nth-child(4){--ac:185,140,255}.it:nth-child(5){--ac:130,210,255}
+.cube div{border-color:rgba(var(--ac),.8);background:linear-gradient(135deg,rgba(var(--ac),.30),rgba(40,20,10,.35));box-shadow:inset 0 0 18px rgba(var(--ac),.4)}
+.it.sel .cube div{box-shadow:inset 0 0 22px rgba(var(--ac),.85),0 0 30px rgba(var(--ac),.6)}
+.cube svg{filter:drop-shadow(0 0 6px rgba(var(--ac),.9))}
+.it.sel span{color:rgb(var(--ac))}
+.ribbon{display:inline-flex;align-items:center;gap:12px;margin:16px auto 0;padding:8px 10px 8px 8px;border:1px solid rgba(242,193,78,.55);border-radius:999px;background:rgba(20,10,5,.75);color:#fff;text-decoration:none;font:700 13px/1 "Exo 2",sans-serif;letter-spacing:.08em;box-shadow:0 0 18px rgba(242,193,78,.25);transition:transform .2s,box-shadow .2s;max-width:92vw}
+.ribbon b{background:#ff5a5a;color:#fff;border-radius:999px;padding:5px 10px;font-weight:900;letter-spacing:.12em;animation:pulse 1.6s ease-in-out infinite}
+.ribbon span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ribbon i{font-style:normal;color:var(--gold)}
+.ribbon:hover{transform:translateY(-2px);box-shadow:0 0 26px rgba(242,193,78,.5)}
+@keyframes pulse{50%{box-shadow:0 0 14px #ff5a5a}}
+.mini{display:flex;align-items:center;gap:10px;justify-content:center;margin-top:10px;font:600 12px "Exo 2";color:var(--mute);letter-spacing:.08em}
+.mini i{width:140px;height:6px;border-radius:3px;background:rgba(255,255,255,.12);overflow:hidden}
+.mini b{display:block;height:100%;width:56%;background:linear-gradient(90deg,#c9932a,var(--gold));box-shadow:0 0 10px var(--gold)}
+@media(max-width:760px){.ring{flex-wrap:wrap;max-width:420px}.it{width:30%}.ribbon{font-size:11px}}
 </style>
 </head>
 <body>
@@ -247,7 +271,7 @@ body.reading .scan,body.reading .vig,body.reading #sky{display:none}
 <section class="scr" id="menu">
  <div class="bar"><div class="t"><i></i><span class="hb">HODL BAR</span><span class="rn"> · System menu</span></div><span id="clock"></span><button class="ib" id="snd">Sound on</button><a class="ib fol" href="https://www.instagram.com/captaincoldstorage2026/" target="_blank" rel="noopener">Follow</a></div>
  <div class="body">
-  <div class="brand"><div class="neon sm">HODL BAR</div><h2>CAPTAIN <b>COLD</b> STORAGE</h2><p>Crypto survival lessons, served at the HODL Bar</p></div>
+  <div class="brand"><div class="neon sm">HODL BAR</div><h2>CAPTAIN <b>COLD</b> STORAGE</h2><p>Crypto survival lessons, served at the HODL Bar</p><a class="ribbon" id="ribbon" href="#file-15"><b>NEW</b><span id="rbt">FILE 15 · MINING: HOW BITCOIN IS BORN</span><i>→</i></a><div class="mini"><i><b id="mbar"></b></i><span id="mtxt">113 / 200 seats taken</span></div></div>
   <div class="ring" id="ring"></div>
   <div class="desc"><h3 id="dt"></h3><p id="dp"></p><button class="go" id="enter">ENTER</button></div>
   <div class="foot">captaincoldstorage.xyz · Not financial advice</div>
@@ -384,7 +408,7 @@ function introSound(){[73.4,110,146.8].forEach((f,i)=>{tone(f,6,"sawtooth",.035,
 
 /* ---------- navigation ---------- */
 const ROOMS=["files","hall","arcade","socials","crew"];
-function show(id){document.body.classList.toggle("reading",id==="article");document.querySelectorAll(".scr").forEach(s=>s.classList.toggle("on",s.id===id));dim=id==="boot"||id==="menu"?1:.45;$("skip").style.display="none"}
+function show(id){document.body.classList.toggle("reading",id==="article");document.querySelectorAll(".scr").forEach(s=>s.classList.toggle("on",s.id===id));dim=id==="boot"?1:id==="menu"?.6:.45;$("skip").style.display="none"}
 function loadThen(fn){const L=$("load"),b=$("lb");L.style.display="block";b.style.transition="none";b.style.width="0";requestAnimationFrame(()=>{b.style.transition="width .45s";b.style.width="100%"});setTimeout(()=>{L.style.display="none";fn()},500)}
 function route(){const h=location.hash.slice(1);if(!h){return}
  if(h==="menu")return show("menu");
@@ -420,6 +444,7 @@ const MENU=[["files","The Files","Every file, written up as a full news story. R
  ["socials","Socials","Where to watch, follow, and share the Captain."],
  ["crew","The Crew","The Captain, Paper Hands Pete, and Ivy, the Hall host."]];
 let sel=0;
+setTimeout(function(){const L=FILES[FILES.length-1];const r=$("ribbon");if(r&&L){r.href="#file-"+L.n;$("rbt").textContent=`FILE ${L.n} · ${L.title.toUpperCase()}`;r.onclick=e=>{e.preventDefault();go("file-"+L.n)}}if($("mbar")){$("mbar").style.width=Math.floor(FOLLOWERS/SEATS*100)+"%";$("mtxt").textContent=`${FOLLOWERS} / ${SEATS} seats taken`}},0);
 $("ring").innerHTML=MENU.map(([k,t],i)=>`<button class="it" data-i="${i}" aria-label="${t}"><div class="cube">${[1,2,3,4,5,6].map(n=>`<div class="f${n}"><svg viewBox="0 0 56 56">${ICON[k]}</svg></div>`).join("")}</div><span>${t}</span></button>`).join("");
 function pick(i,sound=true){sel=(i+MENU.length)%MENU.length;document.querySelectorAll(".it").forEach((b,j)=>b.classList.toggle("sel",j===sel));$("dt").textContent=MENU[sel][1];$("dp").textContent=MENU[sel][2];if(sound)blip()}
 pick(0,false);
